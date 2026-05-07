@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS sys_user (
     counselor_type VARCHAR(50) COMMENT '辅导员类型',
     job_status VARCHAR(20) DEFAULT '在岗' COMMENT '岗位状态',
     system_role VARCHAR(20) DEFAULT 'COUNSELOR' COMMENT '系统角色: COUNSELOR/COLLEGE/ADMIN',
-    current_role VARCHAR(20) DEFAULT 'COUNSELOR' COMMENT '当前切换的角色',
+    `current_role` VARCHAR(20) DEFAULT 'COUNSELOR' COMMENT '当前切换的角色',
     jurisdiction VARCHAR(200) COMMENT '管辖范围',
     account_status VARCHAR(20) DEFAULT '启用' COMMENT '账号状态',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS shift_change (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 插入初始管理员用户 (密码将在应用启动时由DataInitializer重新加密)
-INSERT INTO sys_user (name, employee_id, password, department, phone, position, counselor_type, job_status, system_role, current_role, jurisdiction, account_status) VALUES
+INSERT INTO sys_user (name, employee_id, password, department, phone, position, counselor_type, job_status, system_role, `current_role`, jurisdiction, account_status) VALUES
 ('管理员', 'admin', 'PLACEHOLDER', '学校管理部', '13800000001', '管理员', '管理岗', '在岗', 'ADMIN', 'ADMIN', '全校', '启用'),
 ('张三', '20240001', 'PLACEHOLDER', '计算机学院', '13800000002', '辅导员', '专职辅导员', '在岗', 'COUNSELOR', 'COUNSELOR', '计算机学院2024级', '启用'),
 ('李四', '20240002', 'PLACEHOLDER', '数学学院', '13800000003', '辅导员', '专职辅导员', '在岗', 'COUNSELOR', 'COUNSELOR', '数学学院2024级', '启用'),

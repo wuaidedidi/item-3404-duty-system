@@ -18,6 +18,7 @@ public class User {
     private String counselorType;
     private String jobStatus;
     private String systemRole;
+    @TableField("`current_role`")
     private String currentRole;
     private String jurisdiction;
     private String accountStatus;
